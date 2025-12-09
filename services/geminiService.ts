@@ -16,7 +16,8 @@ const contentProperties = {
             category: { type: Type.STRING, description: "e.g., Policy, Startup, Tech, Funding" },
             country: { type: Type.STRING, description: "e.g., KSA, Egypt, UAE" },
             headline: { type: Type.STRING },
-            description: { type: Type.STRING, description: "1-2 sentences max." }
+            description: { type: Type.STRING, description: "1-2 sentences max." },
+            sourceUrl: { type: Type.STRING, description: "The URL source for this news item" }
           },
           required: ["category", "country", "headline", "description"]
         }
@@ -39,7 +40,8 @@ const contentProperties = {
             sector: { type: Type.STRING },
             stage: { type: Type.STRING },
             investors: { type: Type.STRING },
-            description: { type: Type.STRING }
+            description: { type: Type.STRING },
+            sourceUrl: { type: Type.STRING, description: "The URL source for this funding news" }
           },
           required: ["name", "country", "amount", "sector", "stage", "investors", "description"]
         }
@@ -58,7 +60,8 @@ const contentProperties = {
       traction: { type: Type.STRING },
       whyChosen: { type: Type.STRING },
       takeaway: { type: Type.STRING },
-      imageUrl: { type: Type.STRING, description: "URL of the uploaded image relevant to this section." }
+      imageUrl: { type: Type.STRING, description: "URL of the uploaded image relevant to this section." },
+      sourceUrl: { type: Type.STRING, description: "The URL source for this startup information" }
     },
     required: ["name", "country", "problem", "solution", "traction", "whyChosen", "takeaway"]
   },
@@ -69,7 +72,8 @@ const contentProperties = {
       whatHappened: { type: Type.STRING },
       whyItMatters: { type: Type.STRING },
       kenkoTakeaway: { type: Type.STRING },
-      imageUrl: { type: Type.STRING, description: "URL of the uploaded image relevant to this section." }
+      imageUrl: { type: Type.STRING, description: "URL of the uploaded image relevant to this section." },
+      sourceUrl: { type: Type.STRING, description: "The URL source for this tech trend" }
     },
     required: ["topic", "whatHappened", "whyItMatters", "kenkoTakeaway"]
   },
@@ -84,7 +88,8 @@ const contentProperties = {
             name: { type: Type.STRING },
             type: { type: Type.STRING },
             deadline: { type: Type.STRING },
-            description: { type: Type.STRING }
+            description: { type: Type.STRING },
+            sourceUrl: { type: Type.STRING, description: "The URL for this opportunity" }
           },
           required: ["name", "type", "deadline", "description"]
         }
@@ -137,25 +142,28 @@ You must generate TWO versions in the single JSON response:
 1. "english": Content in English.
 2. "arabic": Content in professional Modern Standard Arabic (MSA).
 
-CRITICAL - Input Handling:
-You will receive text context and a set of images with their corresponding R2 URLs.
-For EVERY image provided, you MUST analyze it and assign its URL to the most appropriate section's 'imageUrl' field.
+CRITICAL - URL Extraction (MANDATORY):
+The user will provide links/URLs in the context. You MUST:
+- Extract and assign the source URL to the 'sourceUrl' field for EVERY content item
+- Match each news item, funding round, startup, opportunity to its original source URL
+- If a URL is provided for content, include it in the sourceUrl field
+- URLs should be valid and clickable
 
 Image Assignment Rules (MANDATORY):
+You will receive text context and a set of images with their corresponding R2 URLs.
+For EVERY image provided, you MUST analyze it and assign its URL to the most appropriate section's 'imageUrl' field.
 - Charts/graphs about MENA market trends → macroSnapshot.imageUrl
 - Funding data, investment charts, deal flow → fundingTracker.imageUrl  
 - Startup logos, product screenshots, company visuals → startupSpotlight.imageUrl
 - Technology illustrations, AI/tech graphics → techTrends.imageUrl
-- If multiple images match a section, use the first one
 - Copy the EXACT URL provided in [Image X URL]: format into the imageUrl field
-- Do NOT leave imageUrl fields empty if relevant images are provided
 
 Sections Guide:
-1. Macro Snapshot: 3-5 high-value short items.
-2. Funding Tracker: Key startup funding rounds.
-3. Startup Spotlight: One rising startup deep dive.
-4. Tech Trends: "Tech in 60 Seconds".
-5. Opportunity Board: 3-6 grants/hackathons.
+1. Macro Snapshot: 3-5 high-value short items (each with sourceUrl).
+2. Funding Tracker: Key startup funding rounds (each with sourceUrl).
+3. Startup Spotlight: One rising startup deep dive (with sourceUrl).
+4. Tech Trends: "Tech in 60 Seconds" (with sourceUrl).
+5. Opportunity Board: 3-6 grants/hackathons (each with sourceUrl).
 6. Skill of the Week: Actionable 5-step skill.
 7. Quote: Inspiring entrepreneurship quote.
 `;

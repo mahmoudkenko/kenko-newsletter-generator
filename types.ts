@@ -4,6 +4,7 @@ export interface MacroItem {
   headline: string;
   description: string;
   country: string;
+  sourceUrl?: string;
 }
 
 export interface FundingItem {
@@ -14,6 +15,7 @@ export interface FundingItem {
   stage: string;
   investors: string;
   description: string;
+  sourceUrl?: string;
 }
 
 export interface StartupSpotlight {
@@ -25,6 +27,7 @@ export interface StartupSpotlight {
   whyChosen: string;
   takeaway: string;
   imageUrl?: string;
+  sourceUrl?: string;
 }
 
 export interface TechTrend {
@@ -33,6 +36,7 @@ export interface TechTrend {
   whyItMatters: string;
   kenkoTakeaway: string;
   imageUrl?: string;
+  sourceUrl?: string;
 }
 
 export interface Opportunity {
@@ -40,6 +44,7 @@ export interface Opportunity {
   type: string;
   deadline: string;
   description: string;
+  sourceUrl?: string;
 }
 
 export interface SkillOfWeek {
